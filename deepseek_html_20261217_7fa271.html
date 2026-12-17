@@ -1,0 +1,2129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>youropinion.space - Paid Per Action</title>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@300;400;500;600;700&display=swap">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --google-blue: #4285F4;
+            --google-red: #EA4335;
+            --google-yellow: #FBBC05;
+            --google-green: #34A853;
+            --google-gray-100: #F8F9FA;
+            --google-gray-200: #E8EAED;
+            --google-gray-300: #DADCE0;
+            --google-gray-700: #5F6368;
+            --google-gray-900: #202124;
+            --white: #FFFFFF;
+            --shadow-sm: 0 1px 2px 0 rgba(60,64,67,0.3), 0 1px 3px 1px rgba(60,64,67,0.15);
+            --shadow-md: 0 1px 3px 0 rgba(60,64,67,0.3), 0 4px 8px 3px rgba(60,64,67,0.15);
+            --shadow-lg: 0 2px 6px 2px rgba(60,64,67,0.15);
+            --radius-sm: 8px;
+            --radius-md: 12px;
+            --radius-lg: 20px;
+            --radius-full: 9999px;
+            --transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Google Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background-color: var(--white);
+            color: var(--google-gray-900);
+            line-height: 1.5;
+            font-weight: 400;
+            font-size: 14px;
+            animation: slideUp 0.8s ease-out;
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Navigation */
+        .navbar {
+            background-color: var(--white);
+            border-bottom: 1px solid var(--google-gray-200);
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+        }
+
+        .nav-container {
+            max-width: 100%;
+            margin: 0 auto;
+            padding: 0 16px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 56px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            text-decoration: none;
+        }
+
+        .logo-icon {
+            display: flex;
+            align-items: center;
+            gap: 1px;
+        }
+
+        .logo-icon span {
+            display: inline-block;
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            margin-right: -1px;
+        }
+
+        .blue-dot { background-color: var(--google-blue); }
+        .red-dot { background-color: var(--google-red); }
+        .yellow-dot { background-color: var(--google-yellow); }
+        .green-dot { background-color: var(--google-green); }
+
+        .logo-text {
+            font-size: 18px;
+            font-weight: 500;
+            color: var(--google-gray-900);
+        }
+
+        .logo-text span {
+            color: var(--google-blue);
+        }
+
+        .nav-links {
+            display: none;
+        }
+
+        .balance-display {
+            display: flex;
+            align-items: center;
+        }
+
+        .balance-text {
+            color: var(--google-gray-700);
+            font-size: 12px;
+            font-weight: 500;
+            margin-right: 4px;
+        }
+
+        .balance-amount-nav {
+            color: var(--google-green);
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        .btn {
+            padding: 10px 20px;
+            border-radius: var(--radius-sm);
+            font-weight: 500;
+            text-decoration: none;
+            transition: var(--transition);
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            cursor: pointer;
+            border: none;
+            font-size: 14px;
+            font-family: 'Google Sans', sans-serif;
+        }
+
+        .btn-contained {
+            background-color: var(--google-blue);
+            color: var(--white);
+            border: 1px solid var(--google-blue);
+        }
+
+        .btn-contained:hover {
+            background-color: #3367D6;
+            box-shadow: var(--shadow-sm);
+            transform: translateY(-2px);
+        }
+
+        .btn-outlined {
+            background-color: transparent;
+            color: var(--google-blue);
+            border: 1px solid var(--google-gray-300);
+        }
+
+        .btn-outlined:hover {
+            background-color: var(--google-gray-100);
+            border-color: var(--google-gray-400);
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+        }
+
+        .modal-content {
+            background-color: var(--white);
+            border-radius: var(--radius-lg);
+            padding: 24px;
+            max-width: 100%;
+            width: 100%;
+            max-width: 400px;
+            box-shadow: var(--shadow-lg);
+            position: relative;
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 16px;
+            right: 16px;
+            background: none;
+            border: none;
+            font-size: 24px;
+            color: var(--google-gray-700);
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .modal-close:hover {
+            color: var(--google-red);
+        }
+
+        .modal-icon {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .modal-icon i {
+            font-size: 40px;
+            color: var(--google-yellow);
+        }
+
+        .modal-title {
+            font-size: 20px;
+            font-weight: 500;
+            color: var(--google-gray-900);
+            text-align: center;
+            margin-bottom: 16px;
+        }
+
+        .modal-message {
+            color: var(--google-gray-700);
+            text-align: center;
+            margin-bottom: 24px;
+            line-height: 1.5;
+            font-size: 14px;
+        }
+
+        .modal-actions {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+        }
+
+        /* Hero Section */
+        .hero {
+            padding: 100px 0 60px;
+            background: linear-gradient(135deg, var(--white) 0%, var(--google-gray-100) 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 50%;
+            height: 100%;
+            background: radial-gradient(circle at 70% 30%, rgba(66, 133, 244, 0.08) 0%, transparent 70%);
+        }
+
+        .hero-container {
+            max-width: 100%;
+            margin: 0 auto;
+            padding: 0 16px;
+            display: flex;
+            flex-direction: column;
+            gap: 40px;
+            align-items: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-content {
+            width: 100%;
+        }
+
+        .hero-content h1 {
+            font-size: 26px;
+            font-weight: 500;
+            line-height: 1.3;
+            margin-bottom: 20px;
+            color: var(--google-gray-900);
+            text-align: left;
+        }
+
+        .hero-content h1 span {
+            color: var(--google-blue);
+        }
+
+        .hero-content p {
+            font-size: 15px;
+            color: var(--google-gray-700);
+            margin-bottom: 16px;
+            line-height: 1.5;
+        }
+
+        .hero-stats {
+            display: flex;
+            justify-content: space-between;
+            margin: 40px 0;
+            padding: 0;
+            border: none;
+            width: 100%;
+            max-width: 600px;
+            flex-wrap: nowrap;
+        }
+
+        .stat-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            flex: 1;
+            min-width: 0;
+        }
+
+        .stat-value {
+            font-size: 24px;
+            font-weight: 500;
+            color: var(--google-blue);
+            line-height: 1;
+            margin-bottom: 6px;
+        }
+
+        .stat-label {
+            font-size: 12px;
+            color: var(--google-gray-700);
+            font-weight: 400;
+            text-align: center;
+            line-height: 1.2;
+        }
+
+        .hero-cta {
+            text-align: center;
+            width: 100%;
+            margin-top: 40px;
+            margin-bottom: 20px;
+        }
+
+        .hero-image {
+            width: 100%;
+            max-width: 400px;
+        }
+
+        .task-card {
+            background-color: var(--white);
+            border-radius: var(--radius-lg);
+            border: 1px solid var(--google-gray-200);
+            box-shadow: var(--shadow-md);
+            padding: 24px;
+            width: 100%;
+        }
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 16px;
+            border-bottom: 1px solid var(--google-gray-200);
+        }
+
+        .card-title {
+            font-size: 18px;
+            font-weight: 500;
+            color: var(--google-gray-900);
+        }
+
+        .card-badge {
+            background-color: var(--google-yellow);
+            color: var(--google-gray-900);
+            padding: 6px 12px;
+            border-radius: var(--radius-full);
+            font-size: 12px;
+            font-weight: 500;
+        }
+
+        .task-list {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .task-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 16px;
+            background-color: var(--google-gray-100);
+            border-radius: var(--radius-sm);
+            border: 1px solid var(--google-gray-200);
+            transition: var(--transition);
+            cursor: pointer;
+        }
+
+        .task-item:hover {
+            background-color: var(--white);
+            border-color: var(--google-blue);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .task-info h4 {
+            font-size: 15px;
+            font-weight: 500;
+            margin-bottom: 4px;
+            color: var(--google-gray-900);
+        }
+
+        .task-info p {
+            font-size: 13px;
+            color: var(--google-gray-700);
+        }
+
+        .task-reward {
+            font-weight: 500;
+            color: var(--google-green);
+            font-size: 16px;
+        }
+
+        /* Features Section */
+        .section {
+            padding: 70px 0;
+        }
+
+        .section-spacing {
+            margin-bottom: 40px;
+        }
+
+        .container {
+            max-width: 100%;
+            margin: 0 auto;
+            padding: 0 16px;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 28px;
+            font-weight: 500;
+            margin-bottom: 16px;
+            color: var(--google-gray-900);
+        }
+
+        .section-subtitle {
+            text-align: center;
+            font-size: 16px;
+            color: var(--google-gray-700);
+            max-width: 100%;
+            margin: 0 auto 50px;
+            line-height: 1.5;
+            padding: 0 8px;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .feature-card {
+            background-color: var(--white);
+            border-radius: var(--radius-md);
+            border: 1px solid var(--google-gray-200);
+            padding: 30px;
+            transition: var(--transition);
+            text-align: center;
+        }
+
+        .feature-card:hover {
+            border-color: var(--google-blue);
+            box-shadow: var(--shadow-md);
+            transform: translateY(-4px);
+        }
+
+        .feature-icon {
+            width: 64px;
+            height: 64px;
+            border-radius: 50%;
+            background-color: var(--google-gray-100);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 24px;
+            color: var(--google-blue);
+            font-size: 24px;
+            border: 1px solid var(--google-gray-200);
+        }
+
+        .feature-card h3 {
+            font-size: 20px;
+            font-weight: 500;
+            margin-bottom: 12px;
+            color: var(--google-gray-900);
+        }
+
+        .feature-card p {
+            color: var(--google-gray-700);
+            font-size: 15px;
+            line-height: 1.5;
+        }
+
+        /* Tasks Section */
+        .tasks-section {
+            background-color: var(--google-gray-100);
+            border-top: 1px solid var(--google-gray-200);
+            border-bottom: 1px solid var(--google-gray-200);
+        }
+
+        .tasks-header {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            margin-bottom: 40px;
+        }
+
+        .tasks-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 24px;
+        }
+
+        .task-card-large {
+            background-color: var(--white);
+            border-radius: var(--radius-md);
+            border: 1px solid var(--google-gray-200);
+            overflow: hidden;
+            transition: var(--transition);
+        }
+
+        .task-card-large:hover {
+            border-color: var(--google-blue);
+            box-shadow: var(--shadow-md);
+        }
+
+        .task-header {
+            padding: 20px;
+            border-bottom: 1px solid var(--google-gray-200);
+        }
+
+        .task-category {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 6px 12px;
+            background-color: var(--google-gray-100);
+            color: var(--google-gray-700);
+            border-radius: var(--radius-full);
+            font-size: 12px;
+            font-weight: 500;
+            margin-bottom: 12px;
+        }
+
+        .task-card-large h3 {
+            font-size: 18px;
+            font-weight: 500;
+            color: var(--google-gray-900);
+            line-height: 1.4;
+        }
+
+        .task-body {
+            padding: 20px;
+        }
+
+        .task-meta {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 20px;
+        }
+
+        .meta-item {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .meta-label {
+            font-size: 12px;
+            color: var(--google-gray-700);
+            margin-bottom: 4px;
+        }
+
+        .meta-value {
+            font-size: 14px;
+            font-weight: 500;
+            color: var(--google-gray-900);
+        }
+
+        .task-reward-large {
+            background-color: var(--google-green);
+            color: var(--white);
+            padding: 12px;
+            border-radius: var(--radius-sm);
+            font-weight: 500;
+            font-size: 18px;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        /* Additional Tasks */
+        .additional-tasks {
+            display: none;
+            margin-top: 40px;
+            animation: fadeIn 0.5s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        /* Payments Section */
+        .payments-section {
+            background-color: var(--white);
+        }
+
+        .payments-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 16px;
+            margin-top: 40px;
+        }
+
+        .payment-card {
+            background-color: var(--white);
+            border: 1px solid var(--google-gray-200);
+            border-radius: var(--radius-md);
+            padding: 24px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition);
+            cursor: pointer;
+        }
+
+        .payment-card:hover {
+            border-color: var(--google-blue);
+            box-shadow: var(--shadow-sm);
+            transform: translateY(-2px);
+        }
+
+        .payment-icon {
+            font-size: 32px;
+            margin-bottom: 12px;
+            height: 48px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .payment-icon.paypal { color: #003087; }
+        .payment-icon.wave { color: #663399; }
+        .payment-icon.mtn { color: #FFCC00; }
+        .payment-icon.bank { color: var(--google-blue); }
+        .payment-icon.visa { color: #1A1F71; }
+
+        .payment-name {
+            font-size: 14px;
+            font-weight: 500;
+            color: var(--google-gray-900);
+            text-align: center;
+        }
+
+        .currencies-container {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            margin-top: 30px;
+            flex-wrap: wrap;
+        }
+
+        .currency-chip {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 20px;
+            background-color: var(--white);
+            border: 1px solid var(--google-gray-200);
+            border-radius: var(--radius-full);
+            font-weight: 500;
+            font-size: 14px;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .currency-chip:hover {
+            border-color: var(--google-blue);
+        }
+
+        .currency-chip.active {
+            background-color: var(--google-blue);
+            color: var(--white);
+            border-color: var(--google-blue);
+        }
+
+        /* User Balance */
+        .balance-card {
+            background: linear-gradient(135deg, var(--google-blue) 0%, #3367D6 100%);
+            border-radius: var(--radius-lg);
+            padding: 30px;
+            color: var(--white);
+            max-width: 100%;
+            margin: 0 auto 50px;
+            box-shadow: var(--shadow-lg);
+        }
+
+        .balance-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 24px;
+        }
+
+        .balance-title {
+            font-size: 18px;
+            font-weight: 500;
+        }
+
+        .balance-amount {
+            font-size: 42px;
+            font-weight: 500;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .balance-progress {
+            background-color: rgba(255, 255, 255, 0.2);
+            height: 12px;
+            border-radius: var(--radius-full);
+            margin-bottom: 16px;
+            overflow: hidden;
+        }
+
+        .progress-bar {
+            height: 100%;
+            background-color: var(--google-green);
+            width: 0%;
+            transition: width 0.3s ease;
+        }
+
+        .balance-threshold {
+            display: flex;
+            justify-content: space-between;
+            font-size: 14px;
+            opacity: 0.9;
+        }
+
+        /* CTA Section */
+        .cta-section {
+            background-color: var(--google-blue);
+            padding: 70px 0;
+            text-align: center;
+            color: var(--white);
+        }
+
+        .cta-section h2 {
+            font-size: 28px;
+            font-weight: 500;
+            margin-bottom: 20px;
+        }
+
+        .cta-section p {
+            font-size: 16px;
+            max-width: 100%;
+            margin: 0 auto 40px;
+            opacity: 0.9;
+            padding: 0 16px;
+            line-height: 1.5;
+        }
+
+        .cta-button {
+            background-color: var(--white);
+            color: var(--google-blue);
+            padding: 14px 36px;
+            border-radius: var(--radius-md);
+            font-size: 16px;
+            font-weight: 500;
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .cta-button:hover {
+            background-color: var(--google-gray-100);
+            box-shadow: var(--shadow-md);
+            transform: translateY(-2px);
+        }
+
+        /* Footer */
+        .footer {
+            background-color: var(--google-gray-100);
+            color: var(--google-gray-700);
+            padding: 60px 0 40px;
+            border-top: 1px solid var(--google-gray-200);
+        }
+
+        .footer-container {
+            max-width: 100%;
+            margin: 0 auto;
+            padding: 0 16px;
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 40px;
+        }
+
+        .footer-brand {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .footer-logo {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .footer-logo-text {
+            font-size: 20px;
+            font-weight: 500;
+            color: var(--google-gray-900);
+        }
+
+        .footer-logo-text span {
+            color: var(--google-blue);
+        }
+
+        .footer-description {
+            font-size: 14px;
+            line-height: 1.5;
+            max-width: 100%;
+        }
+
+        .footer-social {
+            display: flex;
+            gap: 16px;
+            margin-top: 20px;
+        }
+
+        .social-link {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 36px;
+            height: 36px;
+            background-color: var(--white);
+            border-radius: 50%;
+            color: var(--google-gray-700);
+            text-decoration: none;
+            transition: var(--transition);
+            border: 1px solid var(--google-gray-200);
+        }
+
+        .social-link:hover {
+            background-color: var(--google-blue);
+            color: var(--white);
+            border-color: var(--google-blue);
+        }
+
+        .footer-column h3 {
+            font-size: 18px;
+            font-weight: 500;
+            color: var(--google-gray-900);
+            margin-bottom: 20px;
+        }
+
+        .footer-links {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .footer-link {
+            color: var(--google-gray-700);
+            text-decoration: none;
+            font-size: 14px;
+            transition: var(--transition);
+        }
+
+        .footer-link:hover {
+            color: var(--google-blue);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 40px;
+            margin-top: 40px;
+            border-top: 1px solid var(--google-gray-300);
+            font-size: 12px;
+            color: var(--google-gray-600);
+        }
+
+        /* Desktop styles */
+        @media (min-width: 768px) {
+            body {
+                font-size: 16px;
+            }
+            
+            .nav-container {
+                max-width: 1200px;
+                padding: 0 24px;
+                height: 64px;
+            }
+            
+            .logo-text {
+                font-size: 22px;
+            }
+            
+            .logo-icon span {
+                width: 12px;
+                height: 12px;
+            }
+            
+            .nav-links {
+                display: flex;
+                gap: 32px;
+            }
+            
+            .nav-link {
+                font-size: 14px;
+            }
+            
+            .hero {
+                padding: 140px 0 80px;
+            }
+            
+            .hero-container {
+                max-width: 1200px;
+                padding: 0 24px;
+                flex-direction: row;
+                gap: 80px;
+                align-items: flex-start;
+            }
+            
+            .hero-content {
+                width: 50%;
+                text-align: left;
+            }
+            
+            .hero-content h1 {
+                font-size: 40px;
+                text-align: left;
+            }
+            
+            .hero-content p {
+                font-size: 17px;
+            }
+            
+            .hero-stats {
+                margin: 50px 0 40px;
+                justify-content: space-between;
+                max-width: 100%;
+            }
+            
+            .stat-item {
+                flex: 1;
+            }
+            
+            .stat-value {
+                font-size: 32px;
+            }
+            
+            .stat-label {
+                font-size: 14px;
+            }
+            
+            .hero-cta {
+                text-align: left;
+                margin-top: 50px;
+                margin-bottom: 30px;
+            }
+            
+            .hero-image {
+                width: 50%;
+                max-width: 100%;
+            }
+            
+            .task-card {
+                max-width: 400px;
+                margin-left: auto;
+            }
+            
+            .section {
+                padding: 90px 0;
+            }
+            
+            .container {
+                max-width: 1200px;
+                padding: 0 24px;
+            }
+            
+            .section-title {
+                font-size: 36px;
+            }
+            
+            .section-subtitle {
+                font-size: 18px;
+                max-width: 700px;
+                margin-bottom: 60px;
+            }
+            
+            .features-grid {
+                grid-template-columns: repeat(3, 1fr);
+                gap: 40px;
+            }
+            
+            .tasks-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 30px;
+            }
+            
+            .additional-tasks .tasks-grid {
+                display: grid;
+                grid-template-columns: repeat(2, 1fr);
+                gap: 30px;
+            }
+            
+            .payments-grid {
+                grid-template-columns: repeat(5, 1fr);
+                gap: 20px;
+            }
+            
+            .footer-container {
+                grid-template-columns: 2fr 1fr 1fr 1fr;
+                gap: 60px;
+            }
+            
+            .cta-section {
+                padding: 90px 0;
+            }
+            
+            .cta-section h2 {
+                font-size: 36px;
+            }
+            
+            .cta-section p {
+                font-size: 18px;
+                max-width: 700px;
+            }
+            
+            .balance-card {
+                padding: 40px;
+            }
+            
+            .balance-amount {
+                font-size: 48px;
+            }
+        }
+
+        @media (min-width: 1024px) {
+            .tasks-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+            
+            .additional-tasks .tasks-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="#" class="logo">
+                <div class="logo-icon">
+                    <span class="blue-dot"></span>
+                    <span class="red-dot"></span>
+                    <span class="yellow-dot"></span>
+                    <span class="green-dot"></span>
+                </div>
+                <div class="logo-text">youropinion</div>
+            </a>
+            
+            <div class="nav-links">
+                <a href="#" class="nav-link active">Home</a>
+                <a href="#features" class="nav-link">How it works</a>
+                <a href="#tasks" class="nav-link">Tasks</a>
+                <a href="#payments" class="nav-link">Payments</a>
+                <a href="#faq" class="nav-link">FAQ</a>
+            </div>
+            
+            <div class="balance-display">
+                <span class="balance-text">Balance:</span>
+                <span class="balance-amount-nav" id="currentBalance">$0</span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Payment threshold modal -->
+    <div id="paymentModal" class="modal">
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeModal()">&times;</button>
+            <div class="modal-icon">
+                <i class="fas fa-money-bill-wave"></i>
+            </div>
+            <h2 class="modal-title">Payment threshold not reached</h2>
+            <p class="modal-message" id="modalMessage">
+                <!-- Message will be added dynamically -->
+            </p>
+            <div class="modal-actions">
+                <button class="btn btn-contained" onclick="closeModal()">Continue tasks</button>
+                <button class="btn btn-outlined" onclick="closeModal()">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-container">
+            <div class="hero-content">
+                <h1>Earn money online by completing <span>digital tasks</span></h1>
+                
+                <p>youropinion.space is a monetization service that lets you earn money by completing digital tasks accessible from your mobile phone.</p>
+                
+                <p>Join over 500,000 users who are already earning extra income.</p>
+                
+                <div class="hero-stats">
+                    <div class="stat-item">
+                        <div class="stat-value">500K+</div>
+                        <div class="stat-label">Active users</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-value">$2.5M+</div>
+                        <div class="stat-label">Distributed</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-value">10K+</div>
+                        <div class="stat-label">Available tasks</div>
+                    </div>
+                </div>
+                
+                <div class="hero-cta">
+                    <a href="#tasks" class="btn btn-contained" style="padding: 14px 32px; font-size: 16px;">
+                        <i class="fas fa-play-circle"></i> Start now
+                    </a>
+                </div>
+            </div>
+            
+            <div class="hero-image">
+                <div class="task-card">
+                    <div class="card-header">
+                        <div class="card-title">Available tasks</div>
+                        <div class="card-badge">New</div>
+                    </div>
+                    
+                    <div class="task-list">
+                        <div class="task-item" onclick="openSurveyLink()">
+                            <div class="task-info">
+                                <h4>Digital survey</h4>
+                                <p>6-8 min • Easy</p>
+                            </div>
+                            <div class="task-reward">$7.75</div>
+                        </div>
+                        
+                        <div class="task-item" onclick="openSurveyLink()">
+                            <div class="task-info">
+                                <h4>Content evaluation</h4>
+                                <p>8-10 min • Medium</p>
+                            </div>
+                            <div class="task-reward">$8.25</div>
+                        </div>
+                        
+                        <div class="task-item" onclick="openSurveyLink()">
+                            <div class="task-info">
+                                <h4>User test</h4>
+                                <p>7-9 min • Easy</p>
+                            </div>
+                            <div class="task-reward">$6.80</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Balance Card -->
+    <section class="section" style="padding-top: 0;">
+        <div class="container">
+            <div class="balance-card">
+                <div class="balance-header">
+                    <div class="balance-title">Your available balance</div>
+                    <div style="font-size: 14px; opacity: 0.9;">Minimum threshold: $5</div>
+                </div>
+                <div class="balance-amount" id="balanceAmount">$0</div>
+                <div class="balance-progress">
+                    <div class="progress-bar" id="progressBar"></div>
+                </div>
+                <div class="balance-threshold">
+                    <span>$0</span>
+                    <span>$5</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="section" id="features">
+        <div class="container">
+            <h2 class="section-title">How it works</h2>
+            <p class="section-subtitle">Three simple steps to start earning with youropinion.space</p>
+            
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-tasks"></i>
+                    </div>
+                    <h3>Choose tasks</h3>
+                    <p>Browse our task catalog and select the ones that interest you. No special skills required.</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-play-circle"></i>
+                    </div>
+                    <h3>Complete tasks</h3>
+                    <p>Follow the simple instructions for each task. Most take less than 10 minutes to complete.</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-money-bill-wave"></i>
+                    </div>
+                    <h3>Receive your payments</h3>
+                    <p>Once the task is completed, your reward is added instantly to your available balance.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Tasks Section -->
+    <section class="section tasks-section" id="tasks">
+        <div class="container">
+            <div class="tasks-header">
+                <div>
+                    <h2 class="section-title" style="text-align: left; margin-bottom: 8px;">Available tasks</h2>
+                    <p class="section-subtitle" style="text-align: left; margin: 0;">Digital tasks - Earn from your mobile</p>
+                </div>
+                <button class="btn btn-outlined" id="viewAllTasks" style="align-self: flex-start;">
+                    View more tasks <i class="fas fa-arrow-right"></i>
+                </button>
+            </div>
+            
+            <div class="tasks-grid">
+                <!-- 8 initial tasks -->
+                <div class="task-card-large">
+                    <div class="task-header">
+                        <div class="task-category">
+                            <i class="fas fa-mobile-alt"></i> Digital task
+                        </div>
+                        <h3>Mobile habits survey</h3>
+                    </div>
+                    <div class="task-body">
+                        <div class="task-meta">
+                            <div class="meta-item">
+                                <div class="meta-label">Duration</div>
+                                <div class="meta-value">7-9 min</div>
+                            </div>
+                            <div class="meta-item">
+                                <div class="meta-label">Level</div>
+                                <div class="meta-value">Easy</div>
+                            </div>
+                            <div class="meta-item">
+                                <div class="meta-label">Availability</div>
+                                <div class="meta-value">High</div>
+                            </div>
+                        </div>
+                        
+                        <div class="task-reward-large">$8.75</div>
+                        
+                        <button class="btn btn-contained" style="width: 100%; justify-content: center;" onclick="openSurveyLink()">
+                            <i class="fas fa-play"></i> Start this task
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="task-card-large">
+                    <div class="task-header">
+                        <div class="task-category">
+                            <i class="fas fa-star"></i> Evaluation
+                        </div>
+                        <h3>Digital experience evaluation</h3>
+                    </div>
+                    <div class="task-body">
+                        <div class="task-meta">
+                            <div class="meta-item">
+                                <div class="meta-label">Duration</div>
+                                <div class="meta-value">8-10 min</div>
+                            </div>
+                            <div class="meta-item">
+                                <div class="meta-label">Level</div>
+                                <div class="meta-value">Easy</div>
+                            </div>
+                            <div class="meta-item">
+                                <div class="meta-label">Availability</div>
+                                <div class="meta-value">Medium</div>
+                            </div>
+                        </div>
+                        
+                        <div class="task-reward-large">$7.25</div>
+                        
+                        <button class="btn btn-contained" style="width: 100%; justify-content: center;" onclick="openSurveyLink()">
+                            <i class="fas fa-play"></i> Start this task
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="task-card-large">
+                    <div class="task-header">
+                        <div class="task-category">
+                            <i class="fas fa-chart-line"></i> Study
+                        </div>
+                        <h3>Digital preferences study</h3>
+                    </div>
+                    <div class="task-body">
+                        <div class="task-meta">
+                            <div class="meta-item">
+                                <div class="meta-label">Duration</div>
+                                <div class="meta-value">12-15 min</div>
+                            </div>
+                            <div class="meta-item">
+                                <div class="meta-label">Level</div>
+                                <div class="meta-value">Intermediate</div>
+                            </div>
+                            <div class="meta-item">
+                                <div class="meta-label">Availability</div>
+                                <div class="meta-value">Limited</div>
+                            </div>
+                        </div>
+                        
+                        <div class="task-reward-large">$9.80</div>
+                        
+                        <button class="btn btn-contained" style="width: 100%; justify-content: center;" onclick="openSurveyLink()">
+                            <i class="fas fa-play"></i> Start this task
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="task-card-large">
+                    <div class="task-header">
+                        <div class="task-category">
+                            <i class="fas fa-bug"></i> Test
+                        </div>
+                        <h3>User interface test</h3>
+                    </div>
+                    <div class="task-body">
+                        <div class="task-meta">
+                            <div class="meta-item">
+                                <div class="meta-label">Duration</div>
+                                <div class="meta-value">10-12 min</div>
+                            </div>
+                            <div class="meta-item">
+                                <div class="meta-label">Level</div>
+                                <div class="meta-value">Medium</div>
+                            </div>
+                            <div class="meta-item">
+                                <div class="meta-label">Availability</div>
+                                <div class="meta-value">High</div>
+                            </div>
+                        </div>
+                        
+                        <div class="task-reward-large">$6.20</div>
+                        
+                        <button class="btn btn-contained" style="width: 100%; justify-content: center;" onclick="openSurveyLink()">
+                            <i class="fas fa-play"></i> Start this task
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="task-card-large">
+                    <div class="task-header">
+                        <div class="task-category">
+                            <i class="fas fa-comment-alt"></i> Feedback
+                        </div>
+                        <h3>Feedback on digital content</h3>
+                    </div>
+                    <div class="task-body">
+                        <div class="task-meta">
+                            <div class="meta-item">
+                                <div class="meta-label">Duration</div>
+                                <div class="meta-value">6-8 min</div>
+                            </div>
+                            <div class="meta-item">
+                                <div class="meta-label">Level</div>
+                                <div class="meta-value">Easy</div>
+                            </div>
+                            <div class="meta-item">
+                                <div class="meta-label">Availability</div>
+                                <div class="meta-value">Medium</div>
+                            </div>
+                        </div>
+                        
+                        <div class="task-reward-large">$7.45</div>
+                        
+                        <button class="btn btn-contained" style="width: 100%; justify-content: center;" onclick="openSurveyLink()">
+                            <i class="fas fa-play"></i> Start this task
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="task-card-large">
+                    <div class="task-header">
+                        <div class="task-category">
+                            <i class="fas fa-search"></i> Research
+                        </div>
+                        <h3>In-depth digital research</h3>
+                    </div>
+                    <div class="task-body">
+                        <div class="task-meta">
+                            <div class="meta-item">
+                                <div class="meta-label">Duration</div>
+                                <div class="meta-value">15-18 min</div>
+                            </div>
+                            <div class="meta-item">
+                                <div class="meta-label">Level</div>
+                                <div class="meta-value">Intermediate</div>
+                            </div>
+                            <div class="meta-item">
+                                <div class="meta-label">Availability</div>
+                                <div class="meta-value">Limited</div>
+                            </div>
+                        </div>
+                        
+                        <div class="task-reward-large">$7.50</div>
+                        
+                        <button class="btn btn-contained" style="width: 100%; justify-content: center;" onclick="openSurveyLink()">
+                            <i class="fas fa-play"></i> Start this task
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="task-card-large">
+                    <div class="task-header">
+                        <div class="task-category">
+                            <i class="fas fa-download"></i> Installation
+                        </div>
+                        <h3>Installation and usage study</h3>
+                    </div>
+                    <div class="task-body">
+                        <div class="task-meta">
+                            <div class="meta-item">
+                                <div class="meta-label">Duration</div>
+                                <div class="meta-value">18-20 min</div>
+                            </div>
+                            <div class="meta-item">
+                                <div class="meta-label">Level</div>
+                                <div class="meta-value">Advanced</div>
+                            </div>
+                            <div class="meta-item">
+                                <div class="meta-label">Availability</div>
+                                <div class="meta-value">Rare</div>
+                            </div>
+                        </div>
+                        
+                        <div class="task-reward-large">$10.75</div>
+                        
+                        <button class="btn btn-contained" style="width: 100%; justify-content: center;" onclick="openSurveyLink()">
+                            <i class="fas fa-play"></i> Start this task
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="task-card-large">
+                    <div class="task-header">
+                        <div class="task-category">
+                            <i class="fas fa-heart"></i> Satisfaction
+                        </div>
+                        <h3>Digital satisfaction evaluation</h3>
+                    </div>
+                    <div class="task-body">
+                        <div class="task-meta">
+                            <div class="meta-item">
+                                <div class="meta-label">Duration</div>
+                                <div class="meta-value">12-14 min</div>
+                            </div>
+                            <div class="meta-item">
+                                <div class="meta-label">Level</div>
+                                <div class="meta-value">Intermediate</div>
+                            </div>
+                            <div class="meta-item">
+                                <div class="meta-label">Availability</div>
+                                <div class="meta-value">Medium</div>
+                            </div>
+                        </div>
+                        
+                        <div class="task-reward-large">$9.20</div>
+                        
+                        <button class="btn btn-contained" style="width: 100%; justify-content: center;" onclick="openSurveyLink()">
+                            <i class="fas fa-play"></i> Start this task
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Additional Tasks (Hidden by default) -->
+            <div class="additional-tasks" id="additionalTasks">
+                <div class="tasks-grid">
+                    <!-- 8 additional tasks -->
+                    <div class="task-card-large">
+                        <div class="task-header">
+                            <div class="task-category">
+                                <i class="fas fa-chart-bar"></i> Analysis
+                            </div>
+                            <h3>Mobile data analysis</h3>
+                        </div>
+                        <div class="task-body">
+                            <div class="task-meta">
+                                <div class="meta-item">
+                                    <div class="meta-label">Duration</div>
+                                    <div class="meta-value">9-11 min</div>
+                                </div>
+                                <div class="meta-item">
+                                    <div class="meta-label">Level</div>
+                                    <div class="meta-value">Easy</div>
+                                </div>
+                                <div class="meta-item">
+                                    <div class="meta-label">Availability</div>
+                                    <div class="meta-value">High</div>
+                                </div>
+                            </div>
+                            
+                            <div class="task-reward-large">$5.90</div>
+                            
+                            <button class="btn btn-contained" style="width: 100%; justify-content: center;" onclick="openSurveyLink()">
+                                <i class="fas fa-play"></i> Start this task
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="task-card-large">
+                        <div class="task-header">
+                            <div class="task-category">
+                                <i class="fas fa-bolt"></i> Speed
+                            </div>
+                            <h3>Digital speed test</h3>
+                        </div>
+                        <div class="task-body">
+                            <div class="task-meta">
+                                <div class="meta-item">
+                                    <div class="meta-label">Duration</div>
+                                    <div class="meta-value">5-7 min</div>
+                                </div>
+                                <div class="meta-item">
+                                    <div class="meta-label">Level</div>
+                                    <div class="meta-value">Easy</div>
+                                </div>
+                                <div class="meta-item">
+                                    <div class="meta-label">Availability</div>
+                                    <div class="meta-value">Very high</div>
+                                </div>
+                            </div>
+                            
+                            <div class="task-reward-large">$6.30</div>
+                            
+                            <button class="btn btn-contained" style="width: 100%; justify-content: center;" onclick="openSurveyLink()">
+                                <i class="fas fa-play"></i> Start this task
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="task-card-large">
+                        <div class="task-header">
+                            <div class="task-category">
+                                <i class="fas fa-camera"></i> Visual
+                            </div>
+                            <h3>Visual content evaluation</h3>
+                        </div>
+                        <div class="task-body">
+                            <div class="task-meta">
+                                <div class="meta-item">
+                                    <div class="meta-label">Duration</div>
+                                    <div class="meta-value">8-10 min</div>
+                                </div>
+                                <div class="meta-item">
+                                    <div class="meta-label">Level</div>
+                                    <div class="meta-value">Medium</div>
+                                </div>
+                                <div class="meta-item">
+                                    <div class="meta-label">Availability</div>
+                                    <div class="meta-value">Medium</div>
+                                </div>
+                            </div>
+                            
+                            <div class="task-reward-large">$7.15</div>
+                            
+                            <button class="btn btn-contained" style="width: 100%; justify-content: center;" onclick="openSurveyLink()">
+                                <i class="fas fa-play"></i> Start this task
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="task-card-large">
+                        <div class="task-header">
+                            <div class="task-category">
+                                <i class="fas fa-puzzle-piece"></i> Puzzle
+                            </div>
+                            <h3>Digital logic test</h3>
+                        </div>
+                        <div class="task-body">
+                            <div class="task-meta">
+                                <div class="meta-item">
+                                    <div class="meta-label">Duration</div>
+                                    <div class="meta-value">10-12 min</div>
+                                </div>
+                                <div class="meta-item">
+                                    <div class="meta-label">Level</div>
+                                    <div class="meta-value">Intermediate</div>
+                                </div>
+                                <div class="meta-item">
+                                    <div class="meta-label">Availability</div>
+                                    <div class="meta-value">Limited</div>
+                                </div>
+                            </div>
+                            
+                            <div class="task-reward-large">$7.40</div>
+                            
+                            <button class="btn btn-contained" style="width: 100%; justify-content: center;" onclick="openSurveyLink()">
+                                <i class="fas fa-play"></i> Start this task
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="task-card-large">
+                        <div class="task-header">
+                            <div class="task-category">
+                                <i class="fas fa-video"></i> Video
+                            </div>
+                            <h3>Video content evaluation</h3>
+                        </div>
+                        <div class="task-body">
+                            <div class="task-meta">
+                                <div class="meta-item">
+                                    <div class="meta-label">Duration</div>
+                                    <div class="meta-value">14-16 min</div>
+                                </div>
+                                <div class="meta-item">
+                                    <div class="meta-label">Level</div>
+                                    <div class="meta-value">Medium</div>
+                                </div>
+                                <div class="meta-item">
+                                    <div class="meta-label">Availability</div>
+                                    <div class="meta-value">Medium</div>
+                                </div>
+                            </div>
+                            
+                            <div class="task-reward-large">$10.30</div>
+                            
+                            <button class="btn btn-contained" style="width: 100%; justify-content: center;" onclick="openSurveyLink()">
+                                <i class="fas fa-play"></i> Start this task
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="task-card-large">
+                        <div class="task-header">
+                            <div class="task-category">
+                                <i class="fas fa-globe"></i> Global
+                            </div>
+                            <h3>International market study</h3>
+                        </div>
+                        <div class="task-body">
+                            <div class="task-meta">
+                                <div class="meta-item">
+                                    <div class="meta-label">Duration</div>
+                                    <div class="meta-value">16-18 min</div>
+                                </div>
+                                <div class="meta-item">
+                                    <div class="meta-label">Level</div>
+                                    <div class="meta-value">Advanced</div>
+                                </div>
+                                <div class="meta-item">
+                                    <div class="meta-label">Availability</div>
+                                    <div class="meta-value">Rare</div>
+                                </div>
+                            </div>
+                            
+                            <div class="task-reward-large">$9.50</div>
+                            
+                            <button class="btn btn-contained" style="width: 100%; justify-content: center;" onclick="openSurveyLink()">
+                                <i class="fas fa-play"></i> Start this task
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="task-card-large">
+                        <div class="task-header">
+                            <div class="task-category">
+                                <i class="fas fa-brain"></i> Intelligence
+                            </div>
+                            <h3>Artificial intelligence test</h3>
+                        </div>
+                        <div class="task-body">
+                            <div class="task-meta">
+                                <div class="meta-item">
+                                    <div class="meta-label">Duration</div>
+                                    <div class="meta-value">20-22 min</div>
+                                </div>
+                                <div class="meta-item">
+                                    <div class="meta-label">Level</div>
+                                    <div class="meta-value">Advanced</div>
+                                </div>
+                                <div class="meta-item">
+                                    <div class="meta-label">Availability</div>
+                                    <div class="meta-value">Very rare</div>
+                                </div>
+                            </div>
+                            
+                            <div class="task-reward-large">$12.00</div>
+                            
+                            <button class="btn btn-contained" style="width: 100%; justify-content: center;" onclick="openSurveyLink()">
+                                <i class="fas fa-play"></i> Start this task
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="task-card-large">
+                        <div class="task-header">
+                            <div class="task-category">
+                                <i class="fas fa-award"></i> Premium
+                            </div>
+                            <h3>In-depth premium study</h3>
+                        </div>
+                        <div class="task-body">
+                            <div class="task-meta">
+                                <div class="meta-item">
+                                    <div class="meta-label">Duration</div>
+                                    <div class="meta-value">22-25 min</div>
+                                </div>
+                                <div class="meta-item">
+                                    <div class="meta-label">Level</div>
+                                    <div class="meta-value">Expert</div>
+                                </div>
+                                <div class="meta-item">
+                                    <div class="meta-label">Availability</div>
+                                    <div class="meta-value">Exceptional</div>
+                                </div>
+                            </div>
+                            
+                            <div class="task-reward-large">$13.75</div>
+                            
+                            <button class="btn btn-contained" style="width: 100%; justify-content: center;" onclick="openSurveyLink()">
+                                <i class="fas fa-play"></i> Start this task
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Payments Section -->
+    <section class="section payments-section" id="payments">
+        <div class="container">
+            <h2 class="section-title">Fast and secure withdrawals</h2>
+            <p class="section-subtitle">Receive your money via the method of your choice, in the currency you prefer</p>
+            
+            <div class="currencies-container">
+                <div class="currency-chip active" onclick="selectCurrency('EUR')">
+                    <i class="fas fa-euro-sign"></i> Euros
+                </div>
+                <div class="currency-chip" onclick="selectCurrency('USD')">
+                    <i class="fas fa-dollar-sign"></i> US Dollars
+                </div>
+                <div class="currency-chip" onclick="selectCurrency('FCFA')">
+                    <i class="fas fa-money-bill-wave"></i> CFA Francs
+                </div>
+            </div>
+            
+            <div class="payments-grid">
+                <div class="payment-card" onclick="showPaymentThreshold('PayPal')">
+                    <div class="payment-icon paypal">
+                        <i class="fab fa-paypal"></i>
+                    </div>
+                    <div class="payment-name">PayPal</div>
+                </div>
+                
+                <div class="payment-card" onclick="showPaymentThreshold('Wave')">
+                    <div class="payment-icon wave">
+                        <i class="fas fa-mobile-alt"></i>
+                    </div>
+                    <div class="payment-name">Wave</div>
+                </div>
+                
+                <div class="payment-card" onclick="showPaymentThreshold('MTN Money')">
+                    <div class="payment-icon mtn">
+                        <i class="fas fa-sim-card"></i>
+                    </div>
+                    <div class="payment-name">MTN Money</div>
+                </div>
+                
+                <div class="payment-card" onclick="showPaymentThreshold('Bank transfer')">
+                    <div class="payment-icon bank">
+                        <i class="fas fa-university"></i>
+                    </div>
+                    <div class="payment-name">Bank transfer</div>
+                </div>
+                
+                <div class="payment-card" onclick="showPaymentThreshold('Visa Card')">
+                    <div class="payment-icon visa">
+                        <i class="fab fa-cc-visa"></i>
+                    </div>
+                    <div class="payment-name">Visa Card</div>
+                </div>
+            </div>
+            
+            <div style="text-align: center; margin-top: 60px;">
+                <div style="background-color: var(--google-gray-100); padding: 24px; border-radius: var(--radius-md); max-width: 100%; margin: 0 auto; border: 1px solid var(--google-gray-200);">
+                    <h3 style="color: var(--google-green); margin-bottom: 12px; font-weight: 500; font-size: 18px;">Minimum withdrawal threshold: $5 / €5 / 2,500 FCFA</h3>
+                    <p style="color: var(--google-gray-700); font-size: 15px;">Payments are processed within 24 hours of the withdrawal request. No hidden fees.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section">
+        <div class="container">
+            <h2>Start earning today</h2>
+            <p>Start completing tasks immediately and generate extra income. No registration required.</p>
+            <a href="#tasks" class="cta-button">
+                View available tasks <i class="fas fa-arrow-right"></i>
+            </a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-brand">
+                <div class="footer-logo">
+                    <div class="logo-icon">
+                        <span class="blue-dot"></span>
+                        <span class="red-dot"></span>
+                        <span class="yellow-dot"></span>
+                        <span class="green-dot"></span>
+                    </div>
+                    <div class="footer-logo-text">youropinion</div>
+                </div>
+                <p class="footer-description">
+                    youropinion.space is a pay-per-action platform that lets anyone earn money by completing simple digital tasks.
+                </p>
+                <div class="footer-social">
+                    <a href="#" class="social-link">
+                        <i class="fab fa-facebook-f"></i>
+                    </a>
+                    <a href="#" class="social-link">
+                        <i class="fab fa-twitter"></i>
+                    </a>
+                    <a href="#" class="social-link">
+                        <i class="fab fa-instagram"></i>
+                    </a>
+                    <a href="#" class="social-link">
+                        <i class="fab fa-linkedin-in"></i>
+                    </a>
+                </div>
+            </div>
+            
+            <div>
+                <h3>Platform</h3>
+                <ul class="footer-links">
+                    <li><a href="#" class="footer-link">Home</a></li>
+                    <li><a href="#features" class="footer-link">How it works</a></li>
+                    <li><a href="#tasks" class="footer-link">Tasks</a></li>
+                    <li><a href="#payments" class="footer-link">Payments</a></li>
+                    <li><a href="#" class="footer-link">Blog</a></li>
+                </ul>
+            </div>
+            
+            <div>
+                <h3>Support</h3>
+                <ul class="footer-links">
+                    <li><a href="#" class="footer-link">Help Center</a></li>
+                    <li><a href="#" class="footer-link">FAQ</a></li>
+                    <li><a href="#" class="footer-link">Contact</a></li>
+                    <li><a href="#" class="footer-link">Terms</a></li>
+                    <li><a href="#" class="footer-link">Privacy</a></li>
+                </ul>
+            </div>
+            
+            <div>
+                <h3>Contact</h3>
+                <ul class="footer-links">
+                    <li><a href="mailto:support@youropinion.space" class="footer-link">support@youropinion.space</a></li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="footer-bottom">
+            <p>&copy; 2025 youropinion.space. All rights reserved. youropinion.space and the youropinion.space logo are trademarks of youropinion.space.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Application state
+        let userBalance = 0.00; // Initial balance $0
+        let selectedCurrency = 'USD'; // Default currency: US Dollars
+        const paymentThresholds = {
+            'EUR': 5,
+            'USD': 5,
+            'FCFA': 2500
+        };
+        
+        // Initialize progress bar
+        document.addEventListener('DOMContentLoaded', function() {
+            updateProgressBar();
+            setupTaskListeners();
+        });
+        
+        // Update progress bar and balance display
+        function updateProgressBar() {
+            const threshold = paymentThresholds[selectedCurrency] || 5;
+            let progress = 0;
+            let displayBalance = 0;
+            let currencySymbol = '$';
+            
+            if (selectedCurrency === 'USD') {
+                progress = (userBalance / threshold) * 100;
+                displayBalance = userBalance.toFixed(2);
+                currencySymbol = '$';
+            } else if (selectedCurrency === 'EUR') {
+                const balanceInEUR = userBalance * 0.95; // Approximate exchange rate
+                progress = (balanceInEUR / threshold) * 100;
+                displayBalance = balanceInEUR.toFixed(2);
+                currencySymbol = '€';
+            } else if (selectedCurrency === 'FCFA') {
+                const balanceInFCFA = userBalance * 655; // Approximate exchange rate
+                progress = (balanceInFCFA / threshold) * 100;
+                displayBalance = Math.floor(balanceInFCFA);
+                currencySymbol = 'FCFA';
+            }
+            
+            const progressBar = document.getElementById('progressBar');
+            progressBar.style.width = Math.min(progress, 100) + '%';
+            
+            // Update balance display in navbar and card
+            document.getElementById('currentBalance').textContent = displayBalance + ' ' + currencySymbol;
+            document.getElementById('balanceAmount').textContent = displayBalance + ' ' + currencySymbol;
+            
+            // Update displayed threshold
+            const balanceThreshold = document.querySelectorAll('.balance-threshold span');
+            if (balanceThreshold.length >= 2) {
+                balanceThreshold[1].textContent = threshold + ' ' + currencySymbol;
+            }
+            
+            // Update threshold title
+            const thresholdDiv = document.querySelector('.balance-header div:last-child');
+            if (thresholdDiv) {
+                thresholdDiv.textContent = `Minimum threshold: ${threshold} ${currencySymbol}`;
+            }
+        }
+        
+        // Set up task listeners
+        function setupTaskListeners() {
+            // Tasks in hero card
+            document.querySelectorAll('.task-item').forEach(task => {
+                task.addEventListener('click', function() {
+                    openSurveyLink();
+                });
+            });
+            
+            // "View more tasks" button
+            const viewAllBtn = document.getElementById('viewAllTasks');
+            if (viewAllBtn) {
+                viewAllBtn.addEventListener('click', function() {
+                    const additionalTasks = document.getElementById('additionalTasks');
+                    if (additionalTasks.style.display === 'none' || additionalTasks.style.display === '') {
+                        additionalTasks.style.display = 'block';
+                        this.innerHTML = 'View fewer tasks <i class="fas fa-arrow-up"></i>';
+                        // Scroll to additional tasks
+                        additionalTasks.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                    } else {
+                        additionalTasks.style.display = 'none';
+                        this.innerHTML = 'View more tasks <i class="fas fa-arrow-right"></i>';
+                    }
+                });
+            }
+        }
+        
+        // Open survey link
+        function openSurveyLink() {
+            window.open('https://trkoffer.net/cl/i/4owq61', '_blank');
+        }
+        
+        // Select currency
+        function selectCurrency(currency) {
+            // Remove active class from all chips
+            document.querySelectorAll('.currency-chip').forEach(chip => {
+                chip.classList.remove('active');
+            });
+            
+            // Add active class to selected chip
+            if (event && event.target) {
+                event.target.classList.add('active');
+            } else {
+                const chips = document.querySelectorAll('.currency-chip');
+                for (let chip of chips) {
+                    if (chip.textContent.includes(currency === 'EUR' ? 'Euros' : currency === 'USD' ? 'US Dollars' : 'CFA Francs')) {
+                        chip.classList.add('active');
+                        break;
+                    }
+                }
+            }
+            
+            selectedCurrency = currency;
+            
+            // Update display
+            updateProgressBar();
+        }
+        
+        // Show payment threshold
+        function showPaymentThreshold(method) {
+            const modal = document.getElementById('paymentModal');
+            const modalMessage = document.getElementById('modalMessage');
+            
+            const threshold = paymentThresholds[selectedCurrency] || 5;
+            let currencySymbol = '$';
+            let currentBalanceDisplay = '0';
+            
+            if (selectedCurrency === 'USD') {
+                currencySymbol = '$';
+                currentBalanceDisplay = userBalance.toFixed(2);
+            } else if (selectedCurrency === 'EUR') {
+                currencySymbol = '€';
+                currentBalanceDisplay = (userBalance * 0.95).toFixed(2);
+            } else if (selectedCurrency === 'FCFA') {
+                currencySymbol = 'FCFA';
+                currentBalanceDisplay = Math.floor(userBalance * 655);
+            }
+            
+            let thresholdMessage = '';
+            const currentBalanceValue = parseFloat(currentBalanceDisplay);
+            
+            if (currentBalanceValue < threshold) {
+                thresholdMessage = `To make a withdrawal via ${method}, your balance must reach a minimum of <strong>${threshold} ${currencySymbol}</strong>.<br><br>Your current balance is <strong>${currentBalanceDisplay} ${currencySymbol}</strong>.<br><br>Complete a few more tasks to reach the minimum threshold!`;
+            } else {
+                thresholdMessage = `Congratulations! You can make a withdrawal via ${method}.<br><br>Your current balance is <strong>${currentBalanceDisplay} ${currencySymbol}</strong>.<br><br>Click "Continue" to proceed with the withdrawal.`;
+            }
+            
+            modalMessage.innerHTML = thresholdMessage;
+            modal.style.display = 'flex';
+        }
+        
+        // Close modals
+        function closeModal() {
+            document.getElementById('paymentModal').style.display = 'none';
+        }
+        
+        // Close modal when clicking outside
+        window.onclick = function(event) {
+            const paymentModal = document.getElementById('paymentModal');
+            if (event.target === paymentModal) {
+                paymentModal.style.display = 'none';
+            }
+        }
+        
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                if(targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if(targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+        
+        // Highlight active nav link on scroll
+        window.addEventListener('scroll', function() {
+            const sections = document.querySelectorAll('section[id]');
+            const navLinks = document.querySelectorAll('.nav-link');
+            
+            let current = '';
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.clientHeight;
+                if(window.scrollY >= (sectionTop - 100)) {
+                    current = section.getAttribute('id');
+                }
+            });
+            
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                if(link.getAttribute('href') === `#${current}`) {
+                    link.classList.add('active');
+                }
+            });
+        });
+        
+        // Animation on scroll
+        function animateOnScroll() {
+            const elements = document.querySelectorAll('.feature-card, .task-card-large, .payment-card');
+            
+            elements.forEach(element => {
+                const elementTop = element.getBoundingClientRect().top;
+                const elementVisible = 150;
+                
+                if (elementTop < window.innerHeight - elementVisible) {
+                    element.style.opacity = "1";
+                    element.style.transform = "translateY(0)";
+                }
+            });
+        }
+        
+        // Set initial state for animation
+        document.querySelectorAll('.feature-card, .task-card-large, .payment-card').forEach(element => {
+            element.style.opacity = "0";
+            element.style.transform = "translateY(20px)";
+            element.style.transition = "opacity 0.6s cubic-bezier(0.4, 0, 0.2, 1), transform 0.6s cubic-bezier(0.4, 0, 0.2, 1)";
+        });
+        
+        window.addEventListener('scroll', animateOnScroll);
+        // Initial check
+        animateOnScroll();
+    </script>
+</body>
+</html>
